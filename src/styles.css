@@ -95,6 +95,7 @@ button:focus-visible {
 }
 
 .app {
+  position: relative;
   height: 100%;
   min-height: 100%;
   max-width: 100%;
@@ -103,6 +104,25 @@ button:focus-visible {
   background: #000000;
   color-scheme: dark;
   user-select: none;
+}
+
+.copyright {
+  position: absolute;
+  z-index: 35;
+  top: 6px;
+  left: 2.6vw;
+  margin: 0;
+  color: rgba(244, 241, 234, 0.82);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.app.is-puzzle .copyright {
+  color: rgba(17, 17, 17, 0.72);
 }
 
 .header {
@@ -115,7 +135,7 @@ button:focus-visible {
   width: fit-content;
   max-width: 100%;
   gap: 10px;
-  padding: clamp(8px, 1.2vh, 16px) 2.6vw 10px;
+  padding: 26px 2.6vw 10px;
   text-align: left;
 }
 
@@ -1252,7 +1272,7 @@ body .bpm-name {
   .workspace .bpm-rail.is-horizontal,
   .puzzle .bpm-rail.is-horizontal {
     position: fixed;
-    top: calc(clamp(8px, 1.2vh, 16px) + 6px + clamp(46px, 5.8vw, 96px) * 0.43);
+    top: calc(26px + 6px + clamp(46px, 5.8vw, 96px) * 0.43);
     right: 40px;
     bottom: auto;
     left: 60%;
@@ -2075,13 +2095,22 @@ body:has(.app.is-puzzle) {
     overflow: hidden;
   }
 
+  .copyright {
+    left: 50%;
+    transform: translateX(-50%);
+    top: max(4px, env(safe-area-inset-top));
+    max-width: calc(100% - 16px);
+    font-size: 9px;
+    text-align: center;
+  }
+
   .header {
     align-items: stretch;
     width: fit-content;
     max-width: calc(100% - 32px);
     margin-inline: auto;
     overflow-x: clip;
-    padding: max(2px, calc(env(safe-area-inset-top) - 8px)) 0 0;
+    padding: calc(max(4px, env(safe-area-inset-top)) + 14px) 0 0;
     gap: 2px;
     text-align: center;
   }
