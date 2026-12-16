@@ -48,6 +48,7 @@ function Shell() {
 
   return (
     <div className={view === 'puzzle' ? 'app is-puzzle' : 'app'}>
+      <p className="copyright">© 2026. Seoyoung Koh @takawakoh All rights reserved.</p>
       <Header view={view} onView={setView} />
       <div className="stage-switch">
         <div className={view === 'cube' ? 'view-pane' : 'view-pane is-hidden'}>
